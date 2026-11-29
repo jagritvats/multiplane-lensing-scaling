@@ -40,7 +40,7 @@ pip install -r requirements.txt
 python -I -B -W error certify_all_standalone.py
 python -I -B -W error verify_analytic_1g.py
 python -I -B -W error verify_independent.py            # full cross-check
-python -I -B -W error verify_independent.py --quick    # reduced cross-check (used in CI)
+python -I -B -W error verify_independent.py --quick    # reduced seeding for the 841-image record only (used in CI)
 ```
 
 Runtimes depend on the machine and are given for orientation only.

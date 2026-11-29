@@ -48,7 +48,7 @@ METHOD
    neighbours) and uses denser clouds and higher precision.
 
 Usage:
-    python verify_independent.py --quick     # CI-friendly
+    python verify_independent.py --quick     # CI-friendly: reduced seeding for record #3 only
     python verify_independent.py             # full mode
 Exit status is nonzero if any record's count or parity split differs from the certified one.
 """
@@ -398,8 +398,12 @@ def solve_record(name, cfg, mode):
     roots = polish_all(lens, cand, dps)
     n_seeds = seeds.size
 
-    if mode == "full" and roots:
-        # second pass: rings around every accepted image, hunting for close neighbours
+    # Neighbour-hunting passes (both modes): rings of seeds around every accepted image,
+    # scaled by its nearest-neighbour distance, repeated until no new image appears.
+    # Composite records contain image pairs ~1e-5 apart that single-pass seeding can miss.
+    for _ in range(4):
+        if not roots:
+            break
         zr = np.array([complex(z) for z, _ in roots])
         if zr.size > 1:
             dd = np.abs(zr[:, None] - zr[None, :])
@@ -412,8 +416,12 @@ def solve_record(name, cfg, mode):
             zf2, res2 = lens.newton_f(extra, lens.K, lens.yf, iters)
             ok2 = np.isfinite(zf2) & (res2 < 1e-8 * max(1.0, abs(lens.yf)))
             cand2 = unique_float(np.concatenate([zf2[ok2], zr]))
-        roots = polish_all(lens, cand2, dps)
         n_seeds += extra.size
+        new_roots = polish_all(lens, cand2, dps)
+        grew = len(new_roots) > len(roots)
+        roots = new_roots
+        if not grew:
+            break
 
     return lens, roots, n_seeds, len(pre), dps
 
@@ -461,7 +469,7 @@ def min_sep(roots):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    ap.add_argument("--quick", action="store_true", help="CI-friendly reduced seeding")
+    ap.add_argument("--quick", action="store_true", help="reduced seeding for the 841-image record (#3) only")
     ap.add_argument("--only", type=str, default="", help="comma-separated record numbers")
     args = ap.parse_args()
     mode = "quick" if args.quick else "full"
@@ -475,7 +483,11 @@ def main():
         if only and idx not in only:
             continue
         t0 = time.time()
-        lens, roots, n_seeds, n_pre, dps = solve_record(name, cfg, mode)
+        # --quick reduces seeding only for the large composite record (#3, 841 images).
+        # Reduced seeding is seed/platform-sensitive on the small composite records, which
+        # contain image pairs ~1e-5 apart, so those always use full seeding.
+        rec_mode = mode if n_c >= 200 else "full"
+        lens, roots, n_seeds, n_pre, dps = solve_record(name, cfg, rec_mode)
         npos = sum(1 for _, d in roots if d > 0)
         nneg = len(roots) - npos
         chi_top = 1
