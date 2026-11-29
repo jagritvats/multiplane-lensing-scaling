@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software or the bounds it certifies, please cite it using the metadata below."
+type: software
+title: "Inter-Plane Tidal-Shear Amplification, Flat-FLRW Block Composition, and Certified Image-Count Lower Bounds in Multiplane Point-Mass Gravitational Lensing"
+abstract: "Verification code and manuscript for certified lower bounds on the number of isolated images in multiplane point-mass gravitational lensing under flat-FLRW cosmology, certified with outward-rounded interval (Krawczyk) arithmetic."
+version: "1.0.0"
+date-released: "2026-11-28"
+license: MIT
+authors:
+  - family-names: "Vats"
+    given-names: "Jagrit"
+    email: "jagritvats6@gmail.com"
+    affiliation: "Independent Researcher, Bengaluru, India"
+    orcid: "https://orcid.org/0009-0007-6256-031X"
+keywords:
+  - gravitational lensing
+  - multiplane point-mass lenses
+  - tidal shear
+  - flat-FLRW cosmology
+  - Morse theory
+  - Krawczyk interval verification
+  - computer-assisted proof
+repository-code: "https://github.com/jagritvats/multiplane-lensing-scaling"
+url: "https://github.com/jagritvats/multiplane-lensing-scaling"
+preferred-citation:
+  type: unpublished
+  title: "Inter-Plane Tidal-Shear Amplification, Flat-FLRW Block Composition, and Certified Image-Count Lower Bounds in Multiplane Point-Mass Gravitational Lensing"
+  authors:
+    - family-names: "Vats"
+      given-names: "Jagrit"
+      email: "jagritvats6@gmail.com"
+      affiliation: "Independent Researcher, Bengaluru, India"
+      orcid: "https://orcid.org/0009-0007-6256-031X"
+  year: 2026
+  url: "https://github.com/jagritvats/multiplane-lensing-scaling"

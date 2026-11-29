@@ -1,0 +1,25 @@
+name: Verify certificates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Krawczyk certifier and cross-checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Interval (Krawczyk) certifier
+        run: python -I -B -W error certify_all_standalone.py
+      - name: 60-digit Theorem-3 (1, g2) check
+        run: python -I -B -W error verify_analytic_1g.py
+      - name: Independent cross-check (quick)
+        run: python -I -B -W error verify_independent.py --quick
