@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,multirow}
 \usepackage{microtype}
+\usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -20,7 +21,7 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\sgn}{\operatorname{sgn}}
-\newcommand{\intop}{\operatorname{int}}
+\newcommand{\interior}{\operatorname{int}}
 
 \title[Inter-Plane Tidal-Shear Amplification in Multiplane Lensing]{Inter-Plane Tidal-Shear Amplification, Flat-FLRW Block Composition, and Certified Image-Count Lower Bounds in Multiplane Point-Mass Gravitational Lensing}
 
@@ -380,8 +381,10 @@ Consider the Plane-$2$ ray map $x_2(R\xi)/R = \xi - \frac{\beta\gamma_0}{\bar{\x
 
 Now write $x_1 = p_k(\varepsilon) + \varepsilon\delta$ with $\delta \in \C\setminus\{0\}$. Then $x_2(x_1) - z_{2,k} = \varepsilon W(\delta) + O(\varepsilon^2)$, while for $j \neq k$ we have $|x_2(x_1) - z_{2,j}| = |u_k - u_j| + O(\varepsilon) = \Theta(1)$ since the $u_j$ are distinct. Meanwhile, the Plane-$1$ and source terms yield
 \[
-x_1 - \alpha_1(x_1) - y \;=\; R\left(1 + \beta\gamma_0 - \frac{1}{\beta} - \gamma_0\right) + O(1) \;=\; -A_0 R + O(1), \qquad
+\begin{gathered}
+x_1 - \alpha_1(x_1) - y \;=\; R\left(1 + \beta\gamma_0 - \frac{1}{\beta} - \gamma_0\right) + O(1) \;=\; -A_0 R + O(1),\\
 A_0 \;:=\; \frac{(1-\beta)(1+\beta\gamma_0)}{\beta} \;>\; 0.
+\end{gathered}
 \]
 Hence the rescaled lens map $H_{3,k}(\delta,\varepsilon) := \varepsilon\big(F(p_k(\varepsilon)+\varepsilon\delta) - y\big)$ extends $C^\infty$ to $\varepsilon = 0$ on compact subsets of $\C\setminus\{0\}$, with limit
 \[
@@ -415,7 +418,7 @@ Let $F : \Omega \subset \R^2 \to \R^2$ be $C^1$ on a closed rectangle $X = [r_x 
 \begin{equation}\label{eq:krawczyk-op}
 K(X) \;:=\; r - Y F(r) + M (X - r).
 \end{equation}
-If $\|M\|_\infty < 1$ and $K(X) \subset \intop(X)$, then $F$ possesses a \emph{unique} zero $x^* \in X$, and every matrix in $[DF(X)]$ is invertible (in particular, $\det DF(x^*) \neq 0$ with certified sign).
+If $\|M\|_\infty < 1$ and $K(X) \subset \interior(X)$, then $F$ possesses a \emph{unique} zero $x^* \in X$, and every matrix in $[DF(X)]$ is invertible (in particular, $\det DF(x^*) \neq 0$ with certified sign).
 \end{theorem}
 
 \subsection*{Verification Architecture}
@@ -423,7 +426,7 @@ The certifier \texttt{certify\_all\_standalone.py} implements Theorem~\ref{thm:k
 \begin{enumerate}
 \item \textbf{Exact Rational Input and Physicality Assertions.} Every comoving distance $u_i$, mass position $z_{i,j}$, mass $m_{i,j}$, source coordinate $y$, and coupling $\beta_{ab}$ is represented in exact \texttt{fractions.Fraction} arithmetic and verified to satisfy $0 < u_1 < \dots < u_K < 1$, $0 < \beta_{ab} < 1$, $m_{i,j} > 0$, and distinct poles on each plane before outward-rounded conversion into \texttt{mpmath.iv} intervals.
 \item \textbf{Pure Real-$\R^2$ Outward-Rounded Evaluation.} Rather than relying on complex Wirtinger shortcuts, the multiplane map~\eqref{eq:lens-eq} and its $2\times 2$ real Jacobian are evaluated directly in real coordinates using $\partial_x(\Delta x/r^2) = (\Delta y^2 - \Delta x^2)/r^4$ and $\partial_y(\Delta x/r^2) = -2\Delta x\Delta y/r^4$ with exact $2\times 2$ matrix chain rule at $120$-digit outward-rounded precision ($70$ digits for the $841$-image composite Record~\#3).
-\item \textbf{Pole Avoidance, Parity, Contraction, and Disjointness.} On every interval box $X \times Y$, the evaluator asserts $r^2_{\mathrm{lo}} > 0$ for every mass on every lens plane $i=1,\dots,K$ (proving $X\times Y \subset \Omega$), certifies a strict Jacobian sign ($\det[DF(X)]_{\mathrm{lo}} > 0$ or $\det[DF(X)]_{\mathrm{hi}} < 0$), asserts $\|M\|_\infty < 1$ and strict interior inclusion $K(X) \subset \intop(X)$, asserts strict pairwise disjointness across all $\binom{M}{2}$ box pairs, and asserts exact agreement with the Morse--Euler invariant~\eqref{eq:euler-parity}.
+\item \textbf{Pole Avoidance, Parity, Contraction, and Disjointness.} On every interval box $X \times Y$, the evaluator asserts $r^2_{\mathrm{lo}} > 0$ for every mass on every lens plane $i=1,\dots,K$ (proving $X\times Y \subset \Omega$), certifies a strict Jacobian sign ($\det[DF(X)]_{\mathrm{lo}} > 0$ or $\det[DF(X)]_{\mathrm{hi}} < 0$), asserts $\|M\|_\infty < 1$ and strict interior inclusion $K(X) \subset \interior(X)$, asserts strict pairwise disjointness across all $\binom{M}{2}$ box pairs, and asserts exact agreement with the Morse--Euler invariant~\eqref{eq:euler-parity}.
 \end{enumerate}
 
 Running \texttt{python certify\_all\_standalone.py} certifies all nine configurations ($1{,}075$ isolated images) and exits with code $0$; the run takes about $11$~s on the author's laptop (runtimes are machine-dependent). Table~\ref{tab:certs} records the resulting rigorous enclosures.
@@ -433,9 +436,10 @@ Running \texttt{python certify\_all\_standalone.py} certifies all nine configura
 \caption{Pure real-2D outward-rounded \texttt{mpmath.iv} Krawczyk certification metrics for all nine exact rational lens configurations (\texttt{certify\_all\_standalone.py}; $1{,}075$ isolated images certified; runtime about $11$~s on the author's laptop, machine-dependent).}
 \label{tab:certs}
 \footnotesize
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-Record & Images ($N_+/N_-$) & Digits & $\rho$ & Max Res & Max $\|I-YJ(X)\|_\infty$ & $\min|\det J|$ & Min Box Sep \\
+Record & \begin{tabular}[b]{@{}c@{}}Images\\($N_+/N_-$)\end{tabular} & Digits & $\rho$ & Max Res & \begin{tabular}[b]{@{}c@{}}Max\\$\|I-YJ(X)\|_\infty$\end{tabular} & $\min|\det J|$ & \begin{tabular}[b]{@{}c@{}}Min Box\\Sep\end{tabular} \\
 \midrule
 \#1 $(2,2)$ $D_2$-sym & $29$ ($15+/14-$) & $120$ & $10^{-40}$ & $9.58\times 10^{-107}$ & $4.38\times 10^{-36}$ & $0.058867$ & $7.73\times 10^{-2}$ \\
 \#2 $(2,2)$ high-margin & $29$ ($15+/14-$) & $120$ & $10^{-40}$ & $7.11\times 10^{-116}$ & $8.61\times 10^{-37}$ & $0.366307$ & $2.90\times 10^{-2}$ \\
