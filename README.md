@@ -1,7 +1,8 @@
 # A Two-Plane Point-Mass Lens with 29 Images and Block-Composition Lower Bounds for Multiplane Gravitational Lensing
 
 **Author:** Jagrit Vats (Independent Researcher, Bengaluru, India · [ORCID 0009-0007-6256-031X](https://orcid.org/0009-0007-6256-031X) · [github.com/jagritvats](https://github.com/jagritvats))  
-**Repository:** [github.com/jagritvats/multiplane-lensing-scaling](https://github.com/jagritvats/multiplane-lensing-scaling)
+**Repository:** [github.com/jagritvats/multiplane-lensing-scaling](https://github.com/jagritvats/multiplane-lensing-scaling)  
+**Archive:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24862418.svg)](https://doi.org/10.5281/zenodo.24862418) (v1.1.0)
 
 This repository contains the verification code and manuscript accompanying *"A Two-Plane Point-Mass Lens with 29 Images and Block-Composition Lower Bounds for Multiplane Gravitational Lensing."*
 
