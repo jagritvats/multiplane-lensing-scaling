@@ -1,11 +1,17 @@
-\documentclass[11pt,reqno]{amsart}
+% AIP / J. Math. Phys. REVTeX 4.2 template (one-column reprint style for JMP).
+% The amsart version of this manuscript is kept as paper_amsart.tex.
+\documentclass[aip,jmp,reprint,amsmath,amssymb,longbibliography,showkeys]{revtex4-2}
 
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{amsthm,mathtools}
 \usepackage{booktabs,array,multirow}
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+% Numbered citations in square brackets (AIP accepts numbered references); the
+% text cites references inline (e.g. "of [12]", "bound 33 [9]"), where the
+% default JMP superscript citations would be ambiguous. Delete this line to
+% restore the superscript default.
+\AtBeginDocument{\bibpunct{[}{]}{,}{n}{}{,}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -23,39 +29,35 @@
 \newcommand{\sgn}{\operatorname{sgn}}
 \newcommand{\interior}{\operatorname{int}}
 
-\title[Inter-Plane Tidal-Shear Amplification in Multiplane Lensing]{Inter-Plane Tidal-Shear Amplification, Flat-FLRW Block Composition, and Certified Image-Count Lower Bounds in Multiplane Point-Mass Gravitational Lensing}
-
-\author{Jagrit Vats}
-\address{Independent Researcher, Bengaluru, India}
-\email{jagritvats6@gmail.com}
-\urladdr{https://github.com/jagritvats/multiplane-lensing-scaling}
-\date{November 27, 2026}
-
-\subjclass[2020]{Primary 85A40, 83C99; Secondary 30C15, 58K05, 65G30}
-\keywords{Gravitational lensing, multiplane point-mass lenses, tidal shear, flat-FLRW cosmology, Morse theory, Krawczyk interval verification, computer-assisted proof}
-
 \begin{document}
 
+\title[Image counts for multiplane point-mass lenses]{A Two-Plane Point-Mass Lens with 29 Images and Block-Composition Lower Bounds for Multiplane Gravitational Lensing}
+
+\author{Jagrit Vats}
+\email{jagritvats6@gmail.com}
+\homepage{https://github.com/jagritvats/multiplane-lensing-scaling}
+\affiliation{Independent Researcher, Bengaluru, India}
+\date{\today}
+
 \begin{abstract}
-We give new certified lower bounds, and the resulting exponential growth rates, for the maximum number of isolated images $N_{\max}(g_1,\dots,g_K)$ of a $K$-plane point-mass gravitational lens with positive masses ($m_{i,j} > 0$) and flat-FLRW distance couplings ($0 < \beta_{ab} < 1$). First, using the tidal shear that one lens plane induces on the next at finite coupling $\beta \in (0,1)$, we construct a rational, $D_2$-symmetric two-plane $(2,2)$ lens with $29$ isolated images ($15$ positive-parity, $14$ negative-parity). This exceeds the lower bound $5\times 5 = 25$ of Keeton, Lundberg, and Perry (\emph{J.~Math.~Phys.}~64, 032502, 2023) and answers negatively the question, recorded there and originally raised by Perry, of whether $N \le \prod_i (5g_i - 5)$ holds for $g_i \ge 2$; it lies below the Bernstein--Khovanskii--Kushnirenko (BKK) upper bound of $33$ of J.~An (\texttt{arXiv:2610.25594}). Second, extending the rescaling method of Keeton, Lundberg, and Perry from single-plane to multiplane blocks via the flat-FLRW cocycle identity $(1-\beta_{ac})=(1-\beta_{ab})(1-\beta_{bc})$, we prove a block-composition theorem giving supermultiplicativity $N_{\max}(g^{(1)},g^{(2)}) \ge N_{\max}(g^{(1)})\,N_{\max}(g^{(2)})$ for multiplane blocks with finite internal couplings. As a corollary,
-\[
-N_{\max}(\underbrace{2,2,\dots,2}_{K}) \;\ge\; 29^{\lfloor K/2\rfloor}\,5^{K \bmod 2} \;=\; \Omega\big((\sqrt{29})^K\big) \approx (5.38516\dots)^K,
-\]
-which exceeds the $5^K$ lower bound for every $K \ge 2$, and $N_{\max}(g_1,\dots,g_K) \ge (29/25)^p \prod_{i=1}^K (5g_i - 5)$ whenever $p$ disjoint contiguous $(2,2)$ pairs occur. Third, we prove a distant-mass construction giving $N_{\max}(1,g_2) \ge 6g_2$, conditional on a sheared single-plane $g_2$-point lens non-degenerately attaining the An--Evans (\emph{MNRAS}~369, 317, 2006) bound $5g_2 - 1$; the resulting bound $6g_2$ is established in this paper only for $g_2 \le 3$. Finally, with a self-contained real-coordinate interval Krawczyk verifier at up to $120$-digit precision, we certify $1{,}075$ isolated images across nine rational configurations, including $(2,2)\to 29$ (two distinct configurations), $(2,2,2,2)\to 841$ (compared with $5^4=625$), $(1,1,1)\to 14$, $(1,1,1,1)\to 36$, $(1^5)\to 84$, $(1,2)\to 12$, $(2,1)\to 12$, and $(1,3)\to 18$.
+We study lower bounds for the maximum number $N_{\max}(g_1,\dots,g_K)$ of isolated images of a $K$-plane point-mass gravitational lens with positive masses and flat-FLRW distance couplings $0 < \beta_{ab} < 1$. Using the tidal shear that one lens plane induces on the next at finite coupling, we give a rational, $D_2$-symmetric two-plane lens with two masses on each plane and $29$ isolated images ($15$ positive-parity, $14$ negative-parity). This exceeds the lower bound $5\times 5 = 25$ of Keeton, Lundberg, and Perry and answers negatively the question, recorded there and due to Perry, of whether $N \le \prod_i (5g_i - 5)$ when all $g_i \ge 2$; it lies below J.~An's Bernstein--Khovanskii--Kushnirenko upper bound $33$. Extending the rescaling method of Keeton, Lundberg, and Perry from single-plane to multiplane building blocks, using the cocycle identity $(1-\beta_{ac})=(1-\beta_{ab})(1-\beta_{bc})$, we prove that $N_{\max}$ is supermultiplicative under concatenation of blocks. Consequently $N_{\max}(2,\dots,2) \ge 29^{\lfloor K/2\rfloor}5^{K \bmod 2}$, which grows like $(\sqrt{29})^K$ and exceeds $5^K$ for every $K \ge 2$. We also give a distant-mass construction showing $N_{\max}(1,g_2) \ge 6g_2$, conditional on the existence of a sheared single-plane $g_2$-point lens that non-degenerately attains the An--Evans bound $5g_2-1$; this conditional bound is established here only for $g_2 \le 3$. All image counts of nine explicit rational configurations ($1{,}075$ images in total) are certified with interval Krawczyk tests in real coordinates.
 \end{abstract}
+
+\keywords{Gravitational lensing; multiplane point-mass lenses; tidal shear; flat-FLRW cosmology; Morse theory; Krawczyk interval verification; computer-assisted proof. MSC2020: 85A40, 83C99 (primary); 30C15, 58K05, 65G30 (secondary).}
 
 \maketitle
 
 \section{Introduction}\label{sec:intro}
 
-Determining the maximum number of lensed images $N_{\max}(g_1,\dots,g_K)$ generated by a $K$-plane gravitational lens consisting of $g_i \ge 1$ strictly positive point masses on each lens plane $i \in \{1,\dots,K\}$ is a classic problem at the intersection of mathematical astrophysics, harmonic-mapping zero counting, and real algebraic geometry \cite{SEF1992,PLW2001}.
+Determining the maximum number of lensed images $N_{\max}(g_1,\dots,g_K)$ generated by a $K$-plane gravitational lens consisting of $g_i \ge 1$ strictly positive point masses on each lens plane $i \in \{1,\dots,K\}$ is a problem in mathematical lensing theory that is closely related to counting zeros of harmonic maps \cite{SEF1992,PLW2001}.
 
 For a single lens plane ($K=1$) without external shear, a single point mass ($g_1=1$) produces $2$ images, while for $g_1 \ge 2$ the exact maximum $N_{\max}(g_1) = 5g_1 - 5$ was established through the constructive lower bound of Rhie~\cite{Rhie2003} and the sharp harmonic-rational upper bound of Khavinson and Neumann~\cite{KhavinsonNeumann2006}. When constant external shear $\gamma \neq 0$ is added to a single plane, An and Evans~\cite{AnEvans2006} proved the upper bound $N_{\max}^{\mathrm{shear}}(g) \le 5g - 1$, which is sharp for $g=1$ (the $4$-image Chang--Refsdal lens) and attained by explicit configurations for small $g \ge 2$.
 
-In the multiplane regime ($K \ge 2$), the exact maximum is known only for the simplest case $(g_1,g_2)=(1,1)$: two point masses on two planes produce $4$ or $6$ images for a source off the caustics \cite{ErdlSchneider1993,MaoWittAn2014}, Mao, Witt, and An~\cite{MaoWittAn2014} give an explicit two-plane model attaining $6$, and the upper bound $2(2^{2(K-1)}-1)$ of Petters~\cite{Petters1997} equals $6$ at $K=2$, so $N_{\max}(1,1)=6$ (see also \cite{An2026}). On the upper-bound side, Perry~\cite{Perry2021} derived resultant-degree bounds (such as $41$ for $(2,2)$), and J.~An~\cite{An2026} obtained sharper upper bounds from the Bernstein--Khovanskii--Kushnirenko (BKK) theorem, computed through an explicit recurrence for the mixed volumes \cite[eq.~(18)]{An2026}; in particular
+In the multiplane regime ($K \ge 2$), the exact maximum is known only for the simplest case $(g_1,g_2)=(1,1)$: two point masses on two planes produce $4$ or $6$ images for a source off the caustics \cite{ErdlSchneider1993,MaoWittAn2014}, Mao, Witt, and An~\cite{MaoWittAn2014} give an explicit two-plane model attaining $6$, and the upper bound $2(2^{2(K-1)}-1)$ of Petters~\cite{Petters1997} equals $6$ at $K=2$, so $N_{\max}(1,1)=6$ (see also \cite{An2026}). On the upper-bound side, Perry~\cite{Perry2021} derived resultant-degree bounds (such as $41$ for $(2,2)$), and J.~An~\cite{An2026} obtained sharper upper bounds from the Bernstein--Khovanskii--Kushnirenko (BKK) theorem. For two planes An computes the BKK bound directly, $(g_1^2+1)(g_2^2+1)+2g_1g_2$ \cite[Appendix~A]{An2026}; for general $K$ he proposes a recurrence for the relevant mixed volumes \cite[eq.~(18)]{An2026}, which he supports by a heuristic argument and checks against direct mixed-volume computations in the cases he was able to evaluate (for one mass per plane, up to $K = 10$). In particular,
 \begin{equation}\label{eq:an-bounds}
-N_{\max}(\underbrace{1,1,\dots,1}_{K}) \;\le\; 2\cdot 3^{K-1} \qquad (K \ge 1), \qquad N_{\max}(2,2) \;\le\; 33.
+N_{\max}(\underbrace{1,1,\dots,1}_{K}) \;\le\; 2\cdot 3^{K-1} \qquad (K \ge 1), \qquad N_{\max}(2,2) \;\le\; 33,
 \end{equation}
+where the first bound is stated in~\cite[Proposition~1]{An2026} for all $K$ and computed explicitly there for $K \le 10$.
 On the lower-bound side, Petters~\cite{Petters1995} established Morse-theoretic lower bounds on the number of images that every such lens must produce (at least $\prod_{i=1}^K (g_i+1)$ images, e.g., $2^K$ for $(1^K)$); these are guaranteed minimum counts, not constructions of many images. Keeton, Lundberg, and Perry~\cite{KLP2023} composed Rhie's single-plane lenses by a rescaling-and-perturbation argument in the limit $\beta_{ab} \to 1^-$ to prove
 \begin{equation}\label{eq:klp-bound}
 N_{\max}(g_1,\dots,g_K) \;\ge\; \prod_{i=1}^K (5g_i - 5) \qquad (g_i \ge 2),
@@ -64,7 +66,7 @@ yielding $N_{\max}(2,2) \ge 25$ and $N_{\max}(2^K) \ge 5^K$.
 
 Keeton, Lundberg, and Perry record (Section~I of~\cite{KLP2023}) that it was asked by Perry~\cite[Concluding Remarks]{Perry2021} whether the estimate $N \le \prod_{i=1}^K (5g_i - 5)$ holds when $g_i \ge 2$, and they note that if it does, their bound~\eqref{eq:klp-bound} is best possible. For $(2,2)$ this product is $25$. The $29$-image $(2,2)$ lens of Section~\ref{sec:mechanism} answers this question negatively. A related question is how close lower bounds can come to J.~An's upper bounds~\eqref{eq:an-bounds}. The observation underlying the present work is that the limit $\beta \to 1^-$ used in~\cite{KLP2023} removes the \emph{inter-plane tidal shear} exerted by Plane~$1$ on Plane~$2$. At finite flat-FLRW coupling $\beta \in (0,1)$, each Plane-$1$ preimage imparts an effective external shear $\gamma_{\mathrm{eff}} \propto (1-\beta)\Gamma_r$ onto Plane~$2$, so that locally Plane~$2$ behaves as a sheared $g_2$-point lens (at most $5g_2 - 1$ images~\cite{AnEvans2006}) rather than an unsheared one (at most $5g_2 - 5$ images).
 
-\subsection*{Summary of Main Results}
+\subsection*{Summary of results}
 Our contributions are as follows.
 \begin{enumerate}
 \item \textbf{A $(2,2)$ lens with $29$ images (Section~\ref{sec:mechanism}).} We exhibit a rational, $D_2$-symmetric two-plane $(2,2)$ lens at $\beta = 89/100$ with $29$ Krawczyk-certified isolated images ($15$ positive-parity, $14$ negative-parity; cluster counts $[5,7,7,5,5]$), exceeding the product~\eqref{eq:klp-bound} ($25$) and lying below J.~An's upper bound $33$~\cite{An2026}. We also certify a second $(2,2)$ lens with $29$ images and larger Jacobian margin ($\min|\det J| > 0.366$).
@@ -74,11 +76,11 @@ Our contributions are as follows.
 \end{enumerate}
 
 \subsection*{Related work}
-Two-plane lensing by two point masses was classified by Erdl and Schneider~\cite{ErdlSchneider1993}, and Mao, Witt, and An~\cite{MaoWittAn2014} wrote down the complex two-plane lens equation explicitly, showing that two point masses on separate planes produce $4$ or $6$ images. Rhie~\cite{Rhie2003} obtained $5(n-1)$-image single-plane lenses by perturbing an $(n-1)$-point configuration with a small additional mass; Sète, Luce, and Liesen~\cite{SeteLuceLiesen2015} generalized this to perturbations of rational harmonic functions by poles. The construction of~\cite{KLP2023} perturbs non-physical (decoupled) compositions of Rhie lenses into physical multiplane lenses, and Theorem~\ref{thm:block} below follows the same rescaling idea with multiplane rather than single-plane building blocks. Upper bounds are due to Petters~\cite{Petters1997}, Perry~\cite{Perry2021}, and An~\cite{An2026}.
+Two-plane lensing by two point masses was classified by Erdl and Schneider~\cite{ErdlSchneider1993}, and Mao, Witt, and An~\cite{MaoWittAn2014} wrote down the complex two-plane lens equation explicitly, showing that two point masses on separate planes produce $4$ or $6$ images. Rhie~\cite{Rhie2003} obtained $5(n-1)$-image single-plane lenses by perturbing an $(n-1)$-point configuration with a small additional mass; Sète, Luce, and Liesen~\cite{SeteLuceLiesen2015} generalized this to perturbations of rational harmonic functions by poles. The construction of~\cite{KLP2023} perturbs non-physical (decoupled) compositions of Rhie lenses into physical multiplane lenses, and Theorem~\ref{thm:block} below follows the same rescaling idea with multiplane rather than single-plane building blocks. Upper bounds are due to Petters~\cite{Petters1997}, Perry~\cite{Perry2021}, and An~\cite{An2026}. An's paper treats upper bounds only and contains no explicit lens configurations; for $(2,2)$ the largest previously published construction known to us is the $25$-image family of~\cite{KLP2023}.
 
 \begin{table}[t]
 \centering
-\caption{Krawczyk-certified multiplane point-mass lens configurations, compared with prior constructions and with upper bounds. ``Prior construction'' lists the largest image count from an explicit construction in the literature known to us (``---'' if none). Upper bounds: the BKK bound of An~\cite{An2026}, evaluated by his recurrence \cite[eq.~(18)]{An2026} (for one mass per plane it equals $2\cdot 3^{K-1}$), and, for comparison, Perry's resultant-degree bound $E_K^2 + O_K^2$~\cite{Perry2021}. Every configuration satisfies $0 < u_1 < \dots < u_K < 1$, $m_{i,j} > 0$, and the parity relation $N_+ - N_- = \prod_{i=1}^K (1 - g_i)$.}
+\caption{Krawczyk-certified multiplane point-mass lens configurations, compared with prior constructions and with upper bounds. ``Prior construction'' lists the largest image count from an explicit construction in the literature known to us (``---'' if none). Upper bounds: the BKK bound of An~\cite{An2026}, evaluated by his recurrence \cite[eq.~(18)]{An2026} (for one mass per plane it equals $2\cdot 3^{K-1}$; see the note below the table), and, for comparison, Perry's resultant-degree bound $E_K^2 + O_K^2$~\cite{Perry2021}. Every configuration satisfies $0 < u_1 < \dots < u_K < 1$, $m_{i,j} > 0$, and the parity relation $N_+ - N_- = \prod_{i=1}^K (1 - g_i)$.}
 \label{tab:records}
 \footnotesize
 \begin{tabular}{@{}lccccc@{}}
@@ -100,16 +102,17 @@ $(1,3)$ (Thm.~\ref{thm:distant}) & ---$^{b}$ & \textbf{18} & $9+/9-$, $\chi=0$ &
 \smallskip
 \parbox{0.95\textwidth}{\footnotesize
 $^{a}$No prior construction is known to us. Petters~\cite{Petters1995} gives the guaranteed \emph{minimum} image count $2^K$ ($8$, $16$, $32$), which is not a construction of many images. Composition of $(1,1)$ blocks by Theorem~\ref{thm:block} of this paper gives $12$, $36$, and $72$, respectively.
-$^{b}$No prior construction is known to us. Theorem~\ref{thm:block} applied to a single point mass and a Rhie lens gives $10$ for $(1,2)$ and $(2,1)$ and $20$ for $(1,3)$; the certified $(1,3)$ lens is an instance of Theorem~\ref{thm:distant} and is below this composition bound (Remark following Theorem~\ref{thm:distant}).}
+$^{b}$No prior construction is known to us. Theorem~\ref{thm:block} applied to a single point mass and a Rhie lens gives $10$ for $(1,2)$ and $(2,1)$ and $20$ for $(1,3)$; the certified $(1,3)$ lens is an instance of Theorem~\ref{thm:distant} and is below this composition bound (Remark following Theorem~\ref{thm:distant}).
+\emph{Note on the An column.} The two-plane entries ($33$, $14$, $26$) are An's direct two-plane BKK computation \cite[Appendix~A]{An2026}, and the entries $18$, $54$, $162$ for one mass per plane are among the values An reports computing explicitly; the entry $1377$ for $(2,2,2,2)$ is obtained from the recurrence \cite[eq.~(18)]{An2026}, which An proposes and checks numerically but does not prove in general.}
 \end{table}
 
-\section{Flat-FLRW Multiplane Lensing and Morse--Euler--Poincar\'e Topology}\label{sec:setup}
+\section{Multiplane Lensing in a Flat FLRW Background and the Parity Relation}\label{sec:setup}
 
 Consider a spatially flat Friedmann--Lema\^itre--Robertson--Walker (FLRW) universe with $K$ thin lens planes at strictly ordered comoving distances $0 < \chi_1 < \chi_2 < \dots < \chi_K < \chi_s$ and a background source at $\chi_s$. Defining normalized comoving distances $u_i := \chi_i / \chi_s \in (0,1)$, the angular-diameter distances $D_{ab} = (1+z_b)^{-1}(\chi_b - \chi_a)$ give the dimensionless multiplane cosmological distance-ratio matrix \cite{SEF1992,PLW2001,KLP2023}
 \begin{equation}\label{eq:beta-def}
 \beta_{ab} \;:=\; \frac{D_{ab}\,D_s}{D_b\,D_{as}} \;=\; \frac{u_b - u_a}{u_b (1 - u_a)} \;\in\; (0,1) \qquad (1 \le a < b \le K).
 \end{equation}
-A crucial structural property of flat-FLRW cosmologies is the exact multiplicative cocycle identity:
+The couplings~\eqref{eq:beta-def} satisfy a multiplicative cocycle identity, which is used repeatedly below:
 \begin{lemma}[Flat-FLRW Cocycle Identity]\label{lem:cocycle}
 For any $0 < u_a < u_b < u_c < 1$, the distance couplings~\eqref{eq:beta-def} satisfy
 \begin{equation}\label{eq:cocycle}
@@ -118,7 +121,7 @@ For any $0 < u_a < u_b < u_c < 1$, the distance couplings~\eqref{eq:beta-def} sa
 \end{equation}
 \end{lemma}
 \begin{proof}
-Direct computation yields $1 - \beta_{ab} = \frac{u_b(1-u_a) - (u_b - u_a)}{u_b(1-u_a)} = \frac{u_a(1-u_b)}{u_b(1-u_a)}$, whereupon $(1-\beta_{ab})(1-\beta_{bc})$ telescopes immediately to $\frac{u_a(1-u_c)}{u_c(1-u_a)} = 1 - \beta_{ac}$.
+Direct computation yields $1 - \beta_{ab} = \frac{u_b(1-u_a) - (u_b - u_a)}{u_b(1-u_a)} = \frac{u_a(1-u_b)}{u_b(1-u_a)}$, whereupon $(1-\beta_{ab})(1-\beta_{bc})$ telescopes to $\frac{u_a(1-u_c)}{u_c(1-u_a)} = 1 - \beta_{ac}$.
 \end{proof}
 
 Plane~$i$ carries $g_i \ge 1$ strictly positive point masses $m_{i,j} > 0$ at distinct positions $z_{i,j} \in \C$ ($1 \le j \le g_i$). Identifying $\C \cong \R^2$, the angular deflection on plane~$i$ is
@@ -136,9 +139,9 @@ on the open punctured domain $\Omega := \{x_1 \in \C : x_i(x_1) \neq z_{i,j} \te
 \end{equation}
 is nonzero. Images with $\det DF(x_1) > 0$ have positive parity (contributing to $N_+$), and those with $\det DF(x_1) < 0$ have negative parity (contributing to $N_-$).
 
-Because smooth lenses on $\R^2$ obey Burke's odd-number theorem ($N_+ - N_- = +1$), the appearance of \emph{even} image counts in Table~\ref{tab:records}---such as $14$ for $(1,1,1)$ and $12$ for $(1,2)$---merits an explicit topological accounting.
+Because smooth (non-singular) lenses on $\R^2$ obey Burke's odd-number theorem~\cite{Burke1981} ($N_+ - N_- = +1$), the appearance of \emph{even} image counts in Table~\ref{tab:records}---such as $14$ for $(1,1,1)$ and $12$ for $(1,2)$---requires an explanation; it is given by the following parity relation.
 
-\begin{proposition}[Multiplane Morse--Euler--Poincar\'e Parity Invariant {\cite{Petters1995,PLW2001}}]\label{prop:euler}
+\begin{proposition}[Parity relation {\cite{Petters1995,PLW2001}}]\label{prop:euler}
 Let $F$ be a physical $K$-plane point-mass lens with $(g_1,\dots,g_K)$ masses, and let $y \in \C$ be a regular value of $F$ (not lying on any caustic). Then the numbers $N_+$ and $N_-$ of positive- and negative-parity images satisfy
 \begin{equation}\label{eq:euler-parity}
 N_+ - N_- \;=\; \prod_{i=1}^{K} (1 - g_i).
@@ -154,7 +157,7 @@ N_+ - N_- \;=\; \sum_{p \in \mathrm{Crit}(T_y)} (-1)^{\operatorname{ind}(p)} \;=
 
 Every certified configuration in Table~\ref{tab:records} satisfies~\eqref{eq:euler-parity}: $(2,2)$ and $(2^4)$ have $\chi = (-1)^2 = (-1)^4 = +1$ ($15+/14-$ and $421+/420-$), while $(1^K)$, $(1,2)$, $(2,1)$, and $(1,3)$ all have $\chi = 0$ ($N_+ = N_-$).
 
-\section{Inter-Plane Tidal-Shear Amplification and a 29-Image $(2,2)$ Lens}\label{sec:mechanism}
+\section{Inter-Plane Tidal Shear and a $(2,2)$ Lens with 29 Images}\label{sec:mechanism}
 
 To see how finite couplings can exceed the product~\eqref{eq:klp-bound}, consider a two-plane $(g_1, g_2)$ lens with coupling $\beta = \beta_{12} \in (0,1)$, where Plane~$2$ is placed at angular scale $\epsilon \ll 1$ centered near a reference point $y_0$: $z_{2,k} = y_0 + \epsilon u_k$, $m_{2,k} = \epsilon^2 \tilde{m}_{2,k}$, and $y = y_0 + \epsilon w$. Suppose $x_1^{(r)}$ is a non-degenerate preimage of $y_0$ under the Plane-$1$ map $x_1 - \beta\alpha_1(x_1) = y_0$ (for $y_0$ also near $x_1^{(r)} - \alpha_1(x_1^{(r)})$ when $1-\beta$ is moderate, or after shifting the Plane-$2$ origin to $x_2^{(r)} = x_1^{(r)} - \beta\alpha_1(x_1^{(r)})$). Writing $x_1 = x_1^{(r)} + \epsilon \xi$, the Plane-$1$ deflection expands as
 \begin{equation}\label{eq:shear-exp}
@@ -170,7 +173,7 @@ where
 c_1 \;=\; \frac{1 - \beta|\Gamma_r|^2}{1 - \beta^2|\Gamma_r|^2}, \qquad
 \gamma_{\mathrm{eff}} \;=\; -\frac{(1 - \beta)\Gamma_r}{1 - \beta|\Gamma_r|^2}.
 \end{equation}
-When $\beta \to 1^-$ with $\Gamma_r$ fixed (the decoupled limit of~\cite{KLP2023}), $\gamma_{\mathrm{eff}} \to 0$, so Plane~$2$ reduces to an \emph{unsheared} $g_2$-point lens producing at most $5g_2 - 5$ images per Plane-$1$ preimage (giving $5\times 5 = 25$ for $(2,2)$). At \emph{finite} $\beta \in (0,1)$, however, $\gamma_{\mathrm{eff}}$ is nonzero, and the local problem falls in the sheared regime of An and Evans~\cite{AnEvans2006}, which allows of up to $5g_2 - 1$ images per cluster (up to $9$ for a sheared binary $g_2 = 2$).
+When $\beta \to 1^-$ with $\Gamma_r$ fixed (the decoupled limit of~\cite{KLP2023}), $\gamma_{\mathrm{eff}} \to 0$, so Plane~$2$ reduces to an \emph{unsheared} $g_2$-point lens producing at most $5g_2 - 5$ images per Plane-$1$ preimage (giving $5\times 5 = 25$ for $(2,2)$). At \emph{finite} $\beta \in (0,1)$, however, $\gamma_{\mathrm{eff}}$ is nonzero, and the local problem falls in the sheared regime of An and Evans~\cite{AnEvans2006}, which allows up to $5g_2 - 1$ images per cluster (up to $9$ for a sheared binary $g_2 = 2$).
 
 \subsection*{A $D_2$-symmetric $(2,2)$ lens with $29$ images}
 Aligned symmetric binaries on both planes at $\beta = 89/100$ realize this mechanism:
@@ -186,7 +189,7 @@ x_1^{(0)} = 0, \qquad
 x_1^{(\pm\mathrm{re})} = \pm\sqrt{\beta + \tfrac{9}{25}} = \pm\frac{\sqrt{5}}{2}, \qquad
 x_1^{(\pm\mathrm{im})} = \pm i\sqrt{\beta - \tfrac{9}{25}} = \pm i\frac{\sqrt{53}}{10}.
 \]
-At the two axial saddle preimages $x_1^{(\pm\mathrm{re})} = \pm\sqrt{5}/2$, the Plane-$1$ tidal shear is strong ($\Gamma_{\mathrm{re}} = \frac{1}{2}\big((\frac{\sqrt{5}}{2}-\frac{3}{5})^{-2} + (\frac{\sqrt{5}}{2}+\frac{3}{5})^{-2}\big) \approx 2.192$), pushing \emph{both} axial clusters across the $5 \to 7$ sheared-binary fold caustic while retaining $5$ images around the central and two transverse preimages:
+At the two axial saddle preimages $x_1^{(\pm\mathrm{re})} = \pm\sqrt{5}/2$, the Plane-$1$ tidal shear is large ($\Gamma_{\mathrm{re}} = \frac{1}{2}\big((\frac{\sqrt{5}}{2}-\frac{3}{5})^{-2} + (\frac{\sqrt{5}}{2}+\frac{3}{5})^{-2}\big) \approx 2.192$), pushing \emph{both} axial clusters across the $5 \to 7$ sheared-binary fold caustic while retaining $5$ images around the central and two transverse preimages:
 \[
 \big[0,\; +\mathrm{re},\; -\mathrm{re},\; +\mathrm{im},\; -\mathrm{im}\big] \;=\; [5,\; 7,\; 7,\; 5,\; 5] \;=\; 29 \text{ isolated images} \quad (15+ / 14-).
 \]
@@ -194,11 +197,11 @@ In Section~\ref{sec:krawczyk}, we certify all $29$ roots of~\eqref{eq:rec1} at $
 
 Since $\prod_i (5g_i - 5) = 25$ for $(2,2)$, either of these lenses gives a negative answer to the question of Perry recorded in~\cite[Section~I]{KLP2023}, namely whether $N \le \prod_{i=1}^K (5g_i - 5)$ holds whenever all $g_i \ge 2$.
 
-\section{Flat-FLRW Multiplane Block Composition}\label{sec:block}
+\section{Block Composition}\label{sec:block}
 
 Keeton, Lundberg, and Perry~\cite{KLP2023} compose \emph{single-plane} lenses into multiplane lenses by a rescaling-and-perturbation argument in which all inter-plane couplings tend to $1^-$. Sending every coupling to $1$ also removes the inter-plane tidal shear inside a block. The following theorem is a direct generalization of their method: using the flat-FLRW cocycle identity (Lemma~\ref{lem:cocycle}), one sends \emph{only} the inter-block couplings to $1^-$ while keeping the internal couplings $\tilde{\beta}_{rs} \in (0,1)$ of each multiplane block (asymptotically) fixed. The proof follows the same rescaling and implicit-function steps.
 
-\begin{theorem}[Flat-FLRW Multiplane Block-Composition Theorem]\label{thm:block}
+\begin{theorem}[Block composition]\label{thm:block}
 Let $\mathcal{L}_1$ be a physical flat-FLRW $K_1$-plane point-mass lens with mass counts $(g_1,\dots,g_{K_1})$ attaining $M_1$ non-degenerate isolated images for source $y_1 \in \C$, and let $\mathcal{L}_2$ be a physical flat-FLRW $K_2$-plane point-mass lens with mass counts $(h_1,\dots,h_{K_2})$ attaining $M_2$ non-degenerate isolated images for source $y_2 \in \C$. Then there exists a physical flat-FLRW $(K_1+K_2)$-plane point-mass lens with mass counts $(g_1,\dots,g_{K_1},h_1,\dots,h_{K_2})$ attaining at least $M_1 M_2$ non-degenerate isolated images. Consequently,
 \begin{equation}\label{eq:supermult}
 N_{\max}(g_1,\dots,g_{K_1},h_1,\dots,h_{K_2}) \;\ge\; N_{\max}(g_1,\dots,g_{K_1})\cdot N_{\max}(h_1,\dots,h_{K_2}).
@@ -314,7 +317,7 @@ As finite-parameter instances of Theorem~\ref{thm:block}, Section~\ref{sec:krawc
 In Records~\#3, \#5, and \#6 the second block is placed at $u = 1 - \eta v_r$ with $\eta = 10^{-11}$ (Record~\#3) or $\eta = 10^{-10}$ (Records~\#5, \#6), i.e.\ within $10^{-10}$ of the source in normalized comoving distance, and its masses and positions are scaled by $\sigma^2 = 4\times 10^{-8}$ and $\sigma = 1/5000$. The certified roots are mathematically valid, non-degenerate isolated images of the multiplane lens map~\eqref{eq:lens-eq} with all parameters in the physical range $0 < u_i < 1$, $m_{i,j} > 0$; the configurations themselves, however, are astrophysically contrived and are not proposed as realistic lens systems. Their role is to verify Theorem~\ref{thm:block} at explicit, finite parameter values.
 \end{remark}
 
-\section{Distant-Mass Tidal-Shear Theorem for Two-Plane $(1,g_2)$ Lenses}\label{sec:distant}
+\section{A Distant-Mass Construction for Two-Plane $(1,g_2)$ Lenses}\label{sec:distant}
 
 We now give an analytic construction that realizes a prescribed external shear on Plane~$2$ by a single distant Plane-$1$ mass, and account for all three resulting image families. The theorem is conditional: its input is a sheared single-plane $g_2$-point lens with a given number of non-degenerate images.
 
@@ -403,13 +406,13 @@ By the Implicit Function Theorem, each $k \in \{1,\dots,g_2\}$ yields a unique n
 Because $0 < 1+\beta\gamma_0 < 1+\gamma_0$ and the shifts $W^{-1}(u_k)$ are pairwise distinct while $|\varepsilon\delta_k^{(0)}| = O(R^{-1})$, all $M_{\mathrm{sh}} + 1 + g_2$ images are pairwise distinct and pole-free for all sufficiently large $R$.
 \end{proof}
 
-\begin{remark}[Euler Parity Reconciliation and Comparison with Theorem~\ref{thm:block}]
+\begin{remark}[Parity count and comparison with Theorem~\ref{thm:block}]
 Theorem~\ref{thm:distant} satisfies Proposition~\ref{prop:euler} ($N_+ - N_- = (1-1)(1-g_2) = 0$) in both sub-regimes of $\gamma_0 \in (0,1/\sqrt{\beta})\setminus\{1\}$: by~\eqref{eq:sheared-det-id} and the argument principle, the sheared $g_2$-point lens has $N_+^{\mathrm{sh}} - N_-^{\mathrm{sh}} = \sgn(1-\gamma_0^2) - g_2$, the far image has parity $\sgn(1-\gamma_0^{-2}) = -\sgn(1-\gamma_0^2)$ by~\eqref{eq:far-det}, and the $g_2$ pole-capture images all have parity $+1$ by~\eqref{eq:pole-det}, summing identically to $0$.
 
 The conclusion~\eqref{eq:6g2} holds only for those $g_2$ for which a sheared $g_2$-point lens attaining $5g_2 - 1$ non-degenerate images is available. For $g_2 = 1$ this is the $4$-image Chang--Refsdal lens. In this paper the bound $6g_2$ is established only for $g_2 \le 3$ (for $g_2 = 2$ and $g_2 = 3$ by the certified Records~\#7 and~\#9); for general $g_2$ it remains conditional on the existence of such sheared lenses. For $g_2 = 1$ and $g_2 = 2$, the bound $6g_2$ ($6$ and $12$) exceeds the composition bound $2\cdot N_{\max}(g_2)$ ($4$ and $10$); it recovers the maximum $6$ for $(1,1)$, and $N_{\max}(1,2) \ge 12$ is certified directly (Record~\#7). For $g_2 \ge 3$, Theorem~\ref{thm:block} applied to $(1)$ and a Rhie $g_2$-point lens already gives $N_{\max}(1,g_2) \ge 2(5g_2-5) = 10g_2 - 10 > 6g_2$, so Theorem~\ref{thm:distant} does not improve the lower bound there; Record~\#9 ($(1,3)$, $18$ images, $9+/9-$, Section~\ref{sec:krawczyk}) is included as an explicit instance of the construction containing all $5g_2 - 1 = 14$ sheared $3$-point images.
 \end{remark}
 
-\section{Pure Real-2D Outward-Rounded Krawczyk Certification}\label{sec:krawczyk}
+\section{Interval Certification of the Image Counts}\label{sec:krawczyk}
 
 Floating-point root finders can falsely accept near-caustic artifacts or miss high-Jacobian roots (for instance, in Record~\#9 the pole-capture roots have $\det DF \sim 8.9\times 10^8$, causing IEEE \texttt{float64} roundoff to exceed $10^{-11}$). To control numerical error, all nine configurations are certified by a computer-assisted proof using the Krawczyk interval Newton operator \cite{Moore1977,Neumaier1990,Tucker2011}.
 
@@ -424,19 +427,19 @@ If $\|M\|_\infty < 1$ and $K(X) \subset \interior(X)$, then $F$ possesses a \emp
 \subsection*{Verification Architecture}
 The certifier \texttt{certify\_all\_standalone.py} implements Theorem~\ref{thm:krawczyk} in a single file without local imports:
 \begin{enumerate}
-\item \textbf{Exact Rational Input and Physicality Assertions.} Every comoving distance $u_i$, mass position $z_{i,j}$, mass $m_{i,j}$, source coordinate $y$, and coupling $\beta_{ab}$ is represented in exact \texttt{fractions.Fraction} arithmetic and verified to satisfy $0 < u_1 < \dots < u_K < 1$, $0 < \beta_{ab} < 1$, $m_{i,j} > 0$, and distinct poles on each plane before outward-rounded conversion into \texttt{mpmath.iv} intervals.
-\item \textbf{Pure Real-$\R^2$ Outward-Rounded Evaluation.} Rather than relying on complex Wirtinger shortcuts, the multiplane map~\eqref{eq:lens-eq} and its $2\times 2$ real Jacobian are evaluated directly in real coordinates using $\partial_x(\Delta x/r^2) = (\Delta y^2 - \Delta x^2)/r^4$ and $\partial_y(\Delta x/r^2) = -2\Delta x\Delta y/r^4$ with exact $2\times 2$ matrix chain rule at $120$-digit outward-rounded precision ($70$ digits for the $841$-image composite Record~\#3).
-\item \textbf{Pole Avoidance, Parity, Contraction, and Disjointness.} On every interval box $X \times Y$, the evaluator asserts $r^2_{\mathrm{lo}} > 0$ for every mass on every lens plane $i=1,\dots,K$ (proving $X\times Y \subset \Omega$), certifies a strict Jacobian sign ($\det[DF(X)]_{\mathrm{lo}} > 0$ or $\det[DF(X)]_{\mathrm{hi}} < 0$), asserts $\|M\|_\infty < 1$ and strict interior inclusion $K(X) \subset \interior(X)$, asserts strict pairwise disjointness across all $\binom{M}{2}$ box pairs, and asserts exact agreement with the Morse--Euler invariant~\eqref{eq:euler-parity}.
+\item \textbf{Exact rational input and physicality checks.} Every comoving distance $u_i$, mass position $z_{i,j}$, mass $m_{i,j}$, source coordinate $y$, and coupling $\beta_{ab}$ is represented in exact \texttt{fractions.Fraction} arithmetic and verified to satisfy $0 < u_1 < \dots < u_K < 1$, $0 < \beta_{ab} < 1$, $m_{i,j} > 0$, and distinct poles on each plane before outward-rounded conversion into \texttt{mpmath.iv} intervals.
+\item \textbf{Evaluation in real coordinates.} The multiplane map~\eqref{eq:lens-eq} and its $2\times 2$ real Jacobian are evaluated directly in real coordinates using $\partial_x(\Delta x/r^2) = (\Delta y^2 - \Delta x^2)/r^4$ and $\partial_y(\Delta x/r^2) = -2\Delta x\Delta y/r^4$ with exact $2\times 2$ matrix chain rule at $120$-digit outward-rounded precision ($70$ digits for the $841$-image composite Record~\#3).
+\item \textbf{Pole avoidance, parity, contraction, and disjointness.} On every interval box $X \times Y$, the evaluator asserts $r^2_{\mathrm{lo}} > 0$ for every mass on every lens plane $i=1,\dots,K$ (proving $X\times Y \subset \Omega$), certifies a strict Jacobian sign ($\det[DF(X)]_{\mathrm{lo}} > 0$ or $\det[DF(X)]_{\mathrm{hi}} < 0$), asserts $\|M\|_\infty < 1$ and strict interior inclusion $K(X) \subset \interior(X)$, asserts strict pairwise disjointness across all $\binom{M}{2}$ box pairs, and asserts exact agreement with the Morse--Euler invariant~\eqref{eq:euler-parity}.
 \end{enumerate}
 
 Running \texttt{python certify\_all\_standalone.py} certifies all nine configurations ($1{,}075$ isolated images) and exits with code $0$; the run takes about $11$~s on the author's laptop (runtimes are machine-dependent). Table~\ref{tab:certs} records the resulting rigorous enclosures.
 
 \begin{table}[t]
 \centering
-\caption{Pure real-2D outward-rounded \texttt{mpmath.iv} Krawczyk certification metrics for all nine exact rational lens configurations (\texttt{certify\_all\_standalone.py}; $1{,}075$ isolated images certified; runtime about $11$~s on the author's laptop, machine-dependent).}
+\caption{Krawczyk certification metrics (outward-rounded \texttt{mpmath.iv} arithmetic in real coordinates) for all nine exact rational lens configurations (\texttt{certify\_all\_standalone.py}; $1{,}075$ isolated images certified; runtime about $11$~s on the author's laptop, machine-dependent).}
 \label{tab:certs}
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
 Record & \begin{tabular}[b]{@{}c@{}}Images\\($N_+/N_-$)\end{tabular} & Digits & $\rho$ & Max Res & \begin{tabular}[b]{@{}c@{}}Max\\$\|I-YJ(X)\|_\infty$\end{tabular} & $\min|\det J|$ & \begin{tabular}[b]{@{}c@{}}Min Box\\Sep\end{tabular} \\
@@ -538,88 +541,18 @@ u &= \big(\tfrac{1}{3},\, \tfrac{1}{2}\big) \;\;(\beta = \tfrac{1}{2}), \qquad y
 \section*{Use of AI tools}
 The author used large language models for literature search, for exploring candidate constructions, for writing parts of the verification code, and for drafting parts of the text. The author checked all proofs, computations and citations, and takes full responsibility for the content.
 
-\begin{thebibliography}{99}
+\section*{Author Declarations}
+\subsection*{Conflict of Interest}
+The author has no conflicts to disclose.
 
-\bibitem{An2026}
-J.~An,
-\emph{Upper bounds on the number of images produced by point-mass lenses at different distances},
-preprint \texttt{arXiv:2610.25594} (2026).
+\subsection*{Author Contributions}
+\textbf{Jagrit Vats:} Conceptualization (lead); Formal analysis (lead); Software (lead); Validation (lead); Writing -- original draft (lead); Writing -- review \& editing (lead).
 
-\bibitem{AnEvans2006}
-J.~H.~An and N.~W.~Evans,
-\emph{The Chang--Refsdal lens revisited},
-Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{369} (2006), 317--334.
+\section*{Data Availability}
+% TODO(author): the repository below currently returns 404 (private or not yet created).
+% Make it public and, ideally, archive a tagged release on Zenodo and add its DOI here before submission.
+The code and data that support the findings of this study---the exact certification scripts, the image-search code, and the certified image lists for all reported configurations---are openly available at \url{https://github.com/jagritvats/multiplane-lensing-scaling}.
 
-\bibitem{ErdlSchneider1993}
-H.~Erdl and P.~Schneider,
-\emph{Classification of the multiple deflection two point-mass gravitational lens models and application of catastrophe theory in lensing},
-Astron.\ Astrophys.\ \textbf{268} (1993), 453--471.
-
-\bibitem{KLP2023}
-C.~R.~Keeton, E.~Lundberg, and S.~Perry,
-\emph{Multiplane gravitational lenses with an abundance of images},
-J.\ Math.\ Phys.\ \textbf{64} (2023), 032502, \texttt{doi:10.1063/5.0124892}, \texttt{arXiv:2302.11735}.
-
-\bibitem{KhavinsonNeumann2006}
-D.~Khavinson and G.~Neumann,
-\emph{On the number of zeros of certain rational harmonic functions},
-Proc.\ Amer.\ Math.\ Soc.\ \textbf{134} (2006), 1077--1085.
-
-\bibitem{Moore1977}
-R.~E.~Moore,
-\emph{A test for existence of solutions to nonlinear systems},
-SIAM J.\ Numer.\ Anal.\ \textbf{14} (1977), 611--615.
-
-\bibitem{Neumaier1990}
-A.~Neumaier,
-\emph{Interval Methods for Systems of Equations},
-Encyclopedia of Mathematics and its Applications, Vol.~37, Cambridge University Press, Cambridge, 1990.
-
-\bibitem{MaoWittAn2014}
-S.~Mao, H.~J.~Witt, and J.~H.~An,
-\emph{Three-dimensional microlensing},
-Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{437} (2014), 1554--1560, \texttt{arXiv:1310.5486}.
-
-\bibitem{Perry2021}
-S.~Perry,
-\emph{An upper bound for the number of gravitationally lensed images in a multiplane point-mass ensemble},
-Anal.\ Math.\ Phys.\ \textbf{11} (2021), 52, \texttt{arXiv:1911.01454}.
-
-\bibitem{Petters1995}
-A.~O.~Petters,
-\emph{Multiplane gravitational lensing. I. Morse theory and image counting},
-J.\ Math.\ Phys.\ \textbf{36} (1995), 4263--4275.
-
-\bibitem{Petters1997}
-A.~O.~Petters,
-\emph{Multiplane gravitational lensing. III. Upper bound on number of images},
-J.\ Math.\ Phys.\ \textbf{38} (1997), 1605--1613.
-
-\bibitem{PLW2001}
-A.~O.~Petters, H.~Levine, and J.~Wambsganss,
-\emph{Singularity Theory and Gravitational Lensing},
-Progress in Mathematical Physics, Vol.~21, Birkh\"auser, Boston, 2001.
-
-\bibitem{Rhie2003}
-S.~H.~Rhie,
-\emph{$n$-point gravitational lenses with $5(n-1)$ images},
-preprint \texttt{arXiv:astro-ph/0305166} (2003).
-
-\bibitem{SeteLuceLiesen2015}
-O.~S\`ete, R.~Luce, and J.~Liesen,
-\emph{Perturbing rational harmonic functions by poles},
-Comput.\ Methods Funct.\ Theory \textbf{15} (2015), 9--35, \texttt{arXiv:1403.0906}.
-
-\bibitem{SEF1992}
-P.~Schneider, J.~Ehlers, and E.~E.~Falco,
-\emph{Gravitational Lenses},
-Astronomy and Astrophysics Library, Springer-Verlag, Berlin, 1992.
-
-\bibitem{Tucker2011}
-W.~Tucker,
-\emph{Validated Numerics: A Short Introduction to Rigorous Computations},
-Princeton University Press, Princeton, NJ, 2011.
-
-\end{thebibliography}
+\bibliography{paper}
 
 \end{document}

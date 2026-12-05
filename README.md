@@ -1,9 +1,9 @@
-# Inter-Plane Tidal-Shear Amplification, Flat-FLRW Block Composition, and Certified Image-Count Lower Bounds in Multiplane Point-Mass Gravitational Lensing
+# A Two-Plane Point-Mass Lens with 29 Images and Block-Composition Lower Bounds for Multiplane Gravitational Lensing
 
 **Author:** Jagrit Vats (Independent Researcher, Bengaluru, India · [ORCID 0009-0007-6256-031X](https://orcid.org/0009-0007-6256-031X) · [github.com/jagritvats](https://github.com/jagritvats))  
 **Repository:** [github.com/jagritvats/multiplane-lensing-scaling](https://github.com/jagritvats/multiplane-lensing-scaling)
 
-This repository contains the verification code and manuscript accompanying *"Inter-Plane Tidal-Shear Amplification, Flat-FLRW Block Composition, and Certified Image-Count Lower Bounds in Multiplane Point-Mass Gravitational Lensing."*
+This repository contains the verification code and manuscript accompanying *"A Two-Plane Point-Mass Lens with 29 Images and Block-Composition Lower Bounds for Multiplane Gravitational Lensing."*
 
 ---
 
@@ -54,7 +54,8 @@ Runtimes depend on the machine and are given for orientation only.
 
 ## Contents
 
-- `paper.tex` — LaTeX manuscript
+- `paper.tex`, `paper.bib` — LaTeX manuscript (AIP/J. Math. Phys. REVTeX 4.2 template) and its bibliography
+- `paper_amsart.tex` — the same manuscript in `amsart` format (self-contained bibliography)
 - `certify_all_standalone.py` — standalone real-2D outward-rounded Krawczyk certifier (9 configurations)
 - `verify_analytic_1g.py` — 60-digit check of the Theorem 3 $(1, g_2) \to 6g_2$ realizations
 - `verify_independent.py` — independent floating/multiprecision cross-check (not a certificate)

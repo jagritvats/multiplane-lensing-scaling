@@ -1,5 +1,5 @@
 {
-  "title": "Inter-Plane Tidal-Shear Amplification, Flat-FLRW Block Composition, and Certified Image-Count Lower Bounds in Multiplane Point-Mass Gravitational Lensing",
+  "title": "A Two-Plane Point-Mass Lens with 29 Images and Block-Composition Lower Bounds for Multiplane Gravitational Lensing",
   "upload_type": "software",
   "description": "Verification code and manuscript for certified lower bounds on the maximum number of isolated images N_max(g_1, ..., g_K) in K-plane point-mass gravitational lensing under flat-FLRW cosmology. The work gives an exact rational two-plane (2,2) lens with 29 certified isolated images (previous lower bound 25, Keeton-Lundberg-Perry 2023; upper bound 33), a flat-FLRW block-composition theorem implying N_max(2^K) >= 29^{floor(K/2)} 5^{K mod 2}, and a distant-mass tidal-shear theorem giving N_max(1, g_2) >= 6 g_2 conditional on a sheared g_2-point lens attaining the An-Evans value 5 g_2 - 1 (established for g_2 <= 3). Nine exact rational configurations (1,075 images in total) are certified with pure real-2D outward-rounded mpmath.iv Krawczyk interval arithmetic in certify_all_standalone.py. Counts are certified lower bounds: each listed image is a certified isolated zero, and completeness is not proved. The block-composed configurations use near-degenerate planes (mathematically valid, astrophysically contrived). Also includes verify_analytic_1g.py and verify_independent.py (floating/multiprecision cross-checks, not certificates), and exploratory search code (multiplane_search_v2.cpp, colab_astro_accelerator.ipynb).",
   "creators": [
@@ -20,6 +20,6 @@
   ],
   "license": "mit",
   "access_right": "open",
-  "version": "1.0.0",
-  "publication_date": "2026-11-28"
+  "version": "1.1.0",
+  "publication_date": "2026-12-05"
 }
